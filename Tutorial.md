@@ -38,6 +38,14 @@ transcript base のRNA-seq解析の基本的なパイプラインを学ぶ。イ
 
 ### Data set
 
-download sequence and other files from NIBB website (http://133.48.62.157/download/evol2014/evo2014ngs.tgz)
+Download sequence and other files from NIBB website (http://133.48.62.157/download/evol2014/evo2014ngs.tgz)
 
+```bash
+$ wget http://133.48.62.157/download/evol2014/evo2014ngs.tgz
+```
+Unpack the file:
+
+```bash
+$ tar xzvf evo2014ngs.tgz
+```
 ## Collection of RNA-seq data
