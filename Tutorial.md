@@ -257,17 +257,19 @@ Trinityで得られたコンティグそれぞれがどのような遺伝子を�
 
 ### シロイヌナズナのタンパク質アミノ酸配列セットを取得する。
 
-ftp://ftp.arabidopsis.org/home/tair/Sequences/blast_datasets/TAIR10_blastsets/TAIR10_pep_20101214_updated
+ftp://ftp.arabidopsis.org/home/tair/Genes/TAIR10_genome_release/TAIR10_blastsets/TAIR10_pep_20110103_representative_gene_model_updated
+
+ダウンロードしたファイルを`TAIR10.pep`の名前に変更。
 
 BLAST DBをビルド。
 ```
-$ makeblastdb -in TAIR10_pep_20101214_updated -dbtype prot -parse_seqids   # build blastdb
+$ makeblastdb -in TAIR10.pep -dbtype prot -parse_seqids 
 ```
 
-（検索例）
+（BLAST検索例）
 
 ```
-$ blastx -query Trinity.fasta -db TAIR10_pep_20101214_updated -num_threads 8 -max_target_seqs 1 \
+$ blastx -query Trinity.fasta -db TAIR10.pep -num_threads 8 -max_target_seqs 1 \
        -evalue 1.0e-8 -outfmt 6 > transcripts.blastx.tair10.txt
 ```
 
