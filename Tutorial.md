@@ -163,7 +163,7 @@ $ruby merge_express_result.rb D1 D2 D3 L1 L2 L3 > eXpress_est_count_merged.txt
 以下、R環境で。
 
 ```R
-> dat <- read.delim("eXpress_est_count_merged.txt", comment="#", row.name=1)
+> dat <- read.delim("eXpress_est_count_merged.txt", comment.char="#", row.name=1)
 
 (example of scatter plot)
 > plot(dat$D1 + 1, dat$D2+1, log="xy")
