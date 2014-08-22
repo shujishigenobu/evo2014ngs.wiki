@@ -224,6 +224,21 @@ L3     L   349357    1.1868267
 ```
 ### Result evaluation
 
+有意に発現変動している遺伝子はいくつあるのか。例えば、Lで高発現し (logFC > 0)、FDR < 0.01 の遺伝子の数は、以下で求められる。
+```R
+> sum(de.sorted$FDR<0.01 & de.sorted$logFC > 0)
+```
+これに答えるためには、edgeRの command `decideTestsDGE`も便利。
+
+```R
+使い方例
+> summary(decideTestsDGE(de.tagwise, p.value=0.05))
+   [,1] 
+-1    49
+0  25903
+1    269
+```
+
 plotSmear: edgeRに含まれるMA描画ツール。
 
 ```R
@@ -236,3 +251,38 @@ plotMDS: MDS plotを行なうと、ライブラリ間の発現パターンの類
 ```
 plotMDS(D)
 ```
+## Quick annotation of Trinity contigs using BLAST
+
+Trinityで得られたコンティグそれぞれがどのような遺伝子をコードしているだろうか？BLASTによる相同性検索はおおまかなアノテーションを行なうのに便利な手法である。ここでは、シロイヌナズナのタンパク質データベースを検索することにより、各コンティグがシロイヌナズナのどのタンパク質に対応するかを調べる。今回は、シロイヌナズナのシーケンスがqueryとなるので、シロイヌナズナのタンパク質データベースに対して検索をかけるとほぼ100％ヒットする。非モデル生物のde novo RNAseqでは、de novoアセンブリで得られたコンティグをqueryに、近縁種やモデル生物のタンパク質データベースや、nrデータベースに対して検索をかけることになる。 
+
+### シロイヌナズナのタンパク質アミノ酸配列セットを取得する。
+
+ftp://ftp.arabidopsis.org/home/tair/Sequences/blast_datasets/TAIR10_blastsets/TAIR10_pep_20101214_updated
+
+BLAST DBをビルド。
+```
+$ makeblastdb -in TAIR10_pep_20101214_updated -dbtype prot -parse_seqids   # build blastdb
+```
+
+（検索例）
+
+```
+$ blastx -query Trinity.fasta -db TAIR10_pep_20101214_updated -num_threads 8 -max_target_seqs 1 \
+       -evalue 1.0e-8 -outfmt 6 > transcripts.blastx.tair10.txt
+```
+
+上の例では、トップヒットだけをテーブル形式で出力している。
+
+## Compile results
+
+model生物の場合、大半の遺伝子に詳細なアノテーションがついているので、それらの情報と紐づけするとさらに利便性は上がる。シロイヌナズナの場合、各遺伝子のfunctional annotationは以下のファイルにまとめられており、TAIRのウェブサイトからダウンロードすることができる。
+
+    ftp://ftp.arabidopsis.org/home/tair/Genes/TAIR10_genome_release/TAIR10_functional_descriptions
+
+これらの、DE analysis, annotation data, をひとつのテーブルにまとめると、見やすく、またさらなる下流解析を行なうのにも便利である。その処理には簡単なプログラミングが必要である。今回は、compile_results.rbを使って下さい。
+
+使い方
+```
+$ruby compile_results.rb > result_merged.txt
+```
+結果をMS Excelで吟味しよう。 
