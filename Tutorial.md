@@ -195,12 +195,15 @@ L1     L   455588    0.9706589
 L2     L   378548    1.0408683
 L3     L   349357    1.1868267
 ```
+
+### TMM normalization
 ```R
 # dump normalized count data
 > D.cpm.tmm <- cpm(D, normalized.lib.size=T)
 > write.table(D.cpm.tmm, file="cpm.tmm.txt", sep="\t", quote=F)
 ```
 ### Differential expression analysis
+```R
 >D <- estimateCommonDisp(D)                # estimate common dispersion
 > D$common.dispersion
 [1] 0.05574236
@@ -212,4 +215,10 @@ L3     L   349357    1.1868267
 
 >de <- exactTest(D, pair=c("D", "L"))      # significance test to find differentially expressed genes
 >topTags(de)                               # view the most significant genes
-### TMM normalization
+```
+
+```R
+# dump DE analysis result
+> tmp <- topTags(de, n=nrow(de$table))
+> write.table(tmp$table, "de.txt", sep="\t", quote=F)
+```
