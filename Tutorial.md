@@ -2,6 +2,8 @@
 
 de novo assembly and differential expression analysis
 
+このwikiは日本進化学会　第16回大阪大会　進化学夏の学校　「NGSデータ解析デモンストレーション」での、「RNA-seqによる遺伝子探索と発現比較解析」のために作製しました。
+
 updated: August 22, 2014
 
 Copyright: Shuji Shigenobu <shige@nibb.ac.jp> (NIBB)
