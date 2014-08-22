@@ -13,3 +13,21 @@ transcript base のRNA-seq解析の基本的なパイプラインを学ぶ。イ
 実験デザイン：シロイヌナズナ _Arabidopsis thaliana_ を明条件(L)と暗条件(D)で育て、それぞれ3個体からRNAを抽出して (three biological replicates)、illumina TruSeq kitでRNA-seqライブラリを作製し、イルミナシーケンサーMiSeqでシーケンスした(片側76base シーケンス)。明暗 (L vs D) の条件の差で発現の異なる遺伝子を同定したい。
 
 モデル植物シロイヌナズナはゲノムシーケンスは既知だが、ここではあえてゲノム情報は使わず、de novo RNA-seqのアプローチで解析する。
+
+```
+[Strategy]
+1. de novo assembly to build transcriptome reference
+   tool: Trinity
+
+2. mapping reads to transcriptome reference
+   tool: bowtie2
+   
+3. abundance estimation
+   tool: eXpress
+
+4. differential expression analysis
+   tool: edgeR
+
+5. annotation of reference sequences
+   tool: blastx
+```
