@@ -117,3 +117,13 @@ $ bowtie2 -x Trinity.fasta -U IlluminaReads/L1_R1.fastq -p 8 -a -S L1.sam
 $ bowtie2 -x Trinity.fasta -U IlluminaReads/L2_R1.fastq -p 8 -a -S L2.sam
 $ bowtie2 -x Trinity.fasta -U IlluminaReads/L3_R1.fastq -p 8 -a -S L3.sam
 ```
+samファイルの中身を確認する。
+
+## Abundance estimation using eXpress
+
+eXpress はSAM/BAM fileを読み込んで、コンティグごとにリードをカウントする。multiple mapなどのマッピング結果のあいまいさを考慮して、真のカウントをEMアルゴリズムで推定する。
+
+```bash
+$ express -o L1 Trinity.fasta L1.sam
+```
+L1.sam　の解析結果が、L1 ディレクトリ以下に保存される。`results.xprs` にカウント推定結果が出力されている。 
