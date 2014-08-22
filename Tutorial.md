@@ -96,5 +96,24 @@ $ bowtie2-build Trinity.fasta Trinity.fasta
 ### Mapping
 
 ```bash
-$ bowtie2 -x Trinity.fasta -U Reads/D1_R1.fastq -p 8 -a -S D1_R1.sam
+$ bowtie2 -x Trinity.fasta -U IlluminaReads/D1_R1.fastq -p 8 -a -S D1.sam
+```
+bowtie2の実行が終わると、mapping rateなどのサマリーが表示されるので保存しておくとよいだろう。
+(例)
+```
+382799 reads; of these:
+  382799 (100.00%) were unpaired; of these:
+    21064 (5.50%) aligned 0 times
+    322103 (84.14%) aligned exactly 1 time
+    39632 (10.35%) aligned >1 times
+94.50% overall alignment rate
+```
+D1_R1.fastq D2_R1.fastq D3_R1.fastq L1_R1.fastq L2_R1.fastq L3_R1.fastq ６つのシーケンスファイルすべてについて、同様にマッピングを行なう。
+
+```
+$ bowtie2 -x Trinity.fasta -U IlluminaReads/D2_R1.fastq -p 8 -a -S D2.sam
+$ bowtie2 -x Trinity.fasta -U IlluminaReads/D3_R1.fastq -p 8 -a -S D3.sam
+$ bowtie2 -x Trinity.fasta -U IlluminaReads/L1_R1.fastq -p 8 -a -S L1.sam
+$ bowtie2 -x Trinity.fasta -U IlluminaReads/L2_R1.fastq -p 8 -a -S L2.sam
+$ bowtie2 -x Trinity.fasta -U IlluminaReads/L3_R1.fastq -p 8 -a -S L3.sam
 ```
