@@ -71,9 +71,21 @@ download/evo2014ngs/
 
 ## de novo RNA-seq assembly using Trinity
 
-skip
+Trinity でRNA-seq readsをde novo assembling.
 
-Result: `Trinity.fasta`
+TrinityはLinux上でしか稼働しないので、Macを使ったデモの夏の学校ではskipする。
+
+### Input readsの準備
+```
+$cat *.fastq > left_all.fq
+```
+### Run Trinity
+(example)
+```bash
+$ ulimit -s unlimited
+$TRINITY_BASE/Trinity.pl  --JM  10G --seqType fq --single left_all.fq --CPU 8
+```
+Result: `Trinity.fasta` (downloadしたアーカイブに含まれる)
 
 ### Quality assessment
 
