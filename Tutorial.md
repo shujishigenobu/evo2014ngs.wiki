@@ -170,5 +170,46 @@ $ruby merge_express_result.rb D1 D2 D3 L1 L2 L3 > eXpress_est_count_merged.txt
 
 (example of all-vs-all scatter plot)
 > pairs(dat, log="xy")
-```
 
+(example of comparison between D1vsD2 and D1vsL1)
+> par(mfrow=c(1,2))
+> plot(dat$D1 + 1, dat$D2+1, log="xy")
+> plot(dat$D1 + 1, dat$L1+1, log="xy")
+```
+### edgeR: data import
+```R
+> library(edgeR)
+
+> category <- c("D", "D", "D", "L", "L", "L")
+
+> D <- DGEList(dat, group=group)           # import table into edgeR
+
+> D <- calcNormFactors(D, method="TMM")    # TMM normalization
+
+> D$samples                                
+   group lib.size norm.factors
+D1     D   361691    0.9436719
+D2     D   311297    1.0367666
+D3     D   410178    0.8524095
+L1     L   455588    0.9706589
+L2     L   378548    1.0408683
+L3     L   349357    1.1868267
+```
+```R
+# dump normalized count data
+> D.cpm.tmm <- cpm(D, normalized.lib.size=T)
+> write.table(D.cpm.tmm, file="cpm.tmm.txt", sep="\t", quote=F)
+```
+### Differential expression analysis
+>D <- estimateCommonDisp(D)                # estimate common dispersion
+> D$common.dispersion
+[1] 0.05574236
+
+>D <- estimateTagwiseDisp(D)               # estimate tagwise dispersion
+> summary(D$tagwise.dispersion)
+    Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+0.000871 0.000871 0.026900 0.059340 0.067680 1.029000 
+
+>de <- exactTest(D, pair=c("D", "L"))      # significance test to find differentially expressed genes
+>topTags(de)                               # view the most significant genes
+### TMM normalization
