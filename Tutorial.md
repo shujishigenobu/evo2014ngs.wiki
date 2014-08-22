@@ -48,4 +48,29 @@ Unpack the file:
 ```bash
 $ tar xzvf evo2014ngs.tgz
 ```
-## Collection of RNA-seq data
+
+This should generate the following files:
+
+```
+download/evo2014ngs/
+|-- Data
+|   `-- Trinity.fasta
+|-- IlluminaReads
+|   |-- D1_R1.fastq
+|   |-- D2_R1.fastq
+|   |-- D3_R1.fastq
+|   |-- L1_R1.fastq
+|   |-- L2_R1.fastq
+|   `-- L3_R1.fastq
+|-- Scripts
+|   `-- merge_express_results.rb
+`-- TAIR
+```
+
+## de novo RNA-seq assembly using Trinity
+
+skip
+
+Result: `Trinity.fasta`
+
+## 
