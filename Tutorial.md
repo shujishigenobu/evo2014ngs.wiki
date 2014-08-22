@@ -222,3 +222,17 @@ L3     L   349357    1.1868267
 > de.sorted <- topTags(de, n=nrow(de$table))
 > write.table(de.sorted$table, "de.txt", sep="\t", quote=F)
 ```
+### Result evaluation
+
+plotSmear: edgeRに含まれるMA描画ツール。
+
+```R
+de.names <- row.names(D[decideTestsDGE(de, p.value=0.01) !=0, ])
+plotSmear(D, de.tags=de.names)
+```
+
+plotMDS: MDS plotを行なうと、ライブラリ間の発現パターンの類似性をおおざっぱにとらえることができる。
+
+```
+plotMDS(D)
+```
