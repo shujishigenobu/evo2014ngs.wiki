@@ -2,7 +2,7 @@
 
 de novo assembly and differential expression analysis
 
-このwikiは日本進化学会　第16回大阪大会　進化学夏の学校　「NGSデータ解析デモンストレーション」での、「RNA-seqによる遺伝子探索と発現比較解析」のために作製しました。
+このwikiは日本進化学会　第16回大阪大会　進化学夏の学校　「NGSデータ解析デモンストレーション」での、「RNA-seqによる遺伝子探索と発現比較解析」の補助資料として作製しました。
 
 updated: August 22, 2014
 
@@ -288,3 +288,7 @@ model生物の場合、大半の遺伝子に詳細なアノテーションがつ
 $ruby compile_results.rb > result_merged.txt
 ```
 結果をMS Excelで吟味しよう。 
+
+## History
+
+2014-08-22: 初出
