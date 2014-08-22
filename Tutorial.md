@@ -73,4 +73,28 @@ skip
 
 Result: `Trinity.fasta`
 
-## 
+### Quality assessment
+
+Trinityソフトウェアに含まれる　`TrinityStats.pl` でassembly statisticsをチェック。
+
+```bash
+$TRINITY_HOME/util/TrinityStats.pl Trinity.fasta
+```
+
+## Mapping Illumina Reads to Trinity contigs using bowtie2
+
+bowtie2 を使ってリードをTrinity.fasta にマッピングする。
+
+### Build bowtie2 index
+
+まず、reference (Trinity.fasta) をindexing.この作業は一度やればよい。
+
+```bash
+$ bowtie2-build Trinity.fasta Trinity.fasta
+```
+
+### Mapping
+
+```bash
+$ bowtie2 -x Trinity.fasta -U Reads/D1_R1.fastq -p 8 -a -S D1_R1.sam
+```
