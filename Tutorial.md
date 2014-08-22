@@ -219,6 +219,6 @@ L3     L   349357    1.1868267
 
 ```R
 # dump DE analysis result
-> tmp <- topTags(de, n=nrow(de$table))
-> write.table(tmp$table, "de.txt", sep="\t", quote=F)
+> de.sorted <- topTags(de, n=nrow(de$table))
+> write.table(de.sorted$table, "de.txt", sep="\t", quote=F)
 ```
