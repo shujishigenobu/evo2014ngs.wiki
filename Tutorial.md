@@ -140,3 +140,29 @@ $ express -o D3 Trinity.fasta D3.sam
 
 `results.xprs` の中身を確認する。
 
+## Differential expression analysis using edgeR
+
+### Prepare count matrix
+
+このあとの解析がしやすいように、サンプルごとに別のファイルに記録されているeXpressのカウントデータを、ひとつのファイルにまとめる。edgeRは、FPKMでなくカウントデータを入力としなければいけない。各、results.xprsファイルの、est_counts カラムを抜き出す。この作業にはやや煩雑なテキストデータ処理を要するので、筆者が用意したRubyスクリプト`merge_express_results.rb`を使って欲しい。
+
+```
+(使い方)
+$ruby merge_express_result.rb dir1 dir2 dir3 ...
+
+(例)
+$ruby merge_express_result.rb D1 D2 D3 L1 L2 L3 > eXpress_est_count_merged.txt
+```
+
+### Scatter plot
+
+複雑な統計計算で発現変動解析をあれこれ行なう前に、scatter plotを描くなどの、簡単なデータチェックをしておく。
+
+以下、R環境で。
+
+```R
+> library(edgeR)
+> dat <- read.delim("eXpress_est_count_merged.txt", comment="#", row.name=1)
+> head(dat)
+```
+
