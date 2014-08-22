@@ -127,3 +127,16 @@ eXpress はSAM/BAM fileを読み込んで、コンティグごとにリードを
 $ express -o L1 Trinity.fasta L1.sam
 ```
 L1.sam　の解析結果が、L1 ディレクトリ以下に保存される。`results.xprs` にカウント推定結果が出力されている。 
+
+多の5つのサンプルも同様に処理。
+
+```bash
+$ express -o L2 Trinity.fasta L2.sam
+$ express -o L3 Trinity.fasta L3.sam
+$ express -o D1 Trinity.fasta D1.sam
+$ express -o D2 Trinity.fasta D2.sam
+$ express -o D3 Trinity.fasta D3.sam
+```
+
+`results.xprs` の中身を確認する。
+
