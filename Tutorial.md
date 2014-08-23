@@ -65,6 +65,7 @@ download/evo2014ngs/
 |   |-- L2_R1.fastq
 |   `-- L3_R1.fastq
 |-- Scripts
+|   |-- compile_results.rb
 |   `-- merge_express_results.rb
 `-- TAIR
 ```
