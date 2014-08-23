@@ -283,10 +283,10 @@ $ makeblastdb -in TAIR10.pep -dbtype prot -parse_seqids
 
 ```
 $ blastx -query Trinity.fasta -db TAIR10.pep -num_threads 8 -max_target_seqs 1 \
-       -evalue 1.0e-8 -outfmt 6 > transcripts.blastx.tair10.txt
+       -evalue 1.0e-8 -outfmt 6 > blastx_results.txt
 ```
 
-上の例では、トップヒットだけをテーブル形式で出力している。
+上の例では、トップヒットだけをテーブル形式で出力している。（多少時間がかかるので、結果ファイルをDataディレクトリに保存しておいた。）
 
 ## Compile results
 
@@ -294,7 +294,7 @@ model生物の場合、大半の遺伝子に詳細なアノテーションがつ
 
     ftp://ftp.arabidopsis.org/home/tair/Genes/TAIR10_genome_release/TAIR10_functional_descriptions
 
-これらの、DE analysis, annotation data, をひとつのテーブルにまとめると、見やすく、またさらなる下流解析を行なうのにも便利である。その処理には簡単なプログラミングが必要である。今回は、compile_results.rbを使って下さい。
+これらの、DE analysis, annotation data, をひとつのテーブルにまとめると、見やすく、またさらなる下流解析を行なうのにも便利である。その処理には簡単なプログラミングが必要である。今回は、compile_results.rb (Scriptsディレクトリに含まれる) を使って下さい。
 
 使い方
 ```
