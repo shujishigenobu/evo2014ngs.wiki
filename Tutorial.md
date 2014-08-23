@@ -239,7 +239,7 @@ L3     L   349357    1.1868267
 
 有意に発現変動している遺伝子はいくつあるのか。例えば、Lで高発現し (logFC > 0)、FDR < 0.01 の遺伝子の数は、以下で求められる。
 ```R
-> sum(de.sorted$FDR<0.01 & de.sorted$logFC > 0)
+> sum(de.sorted$table$FDR<0.01 & de.sorted$table$logFC > 0)
 ```
 これに答えるためには、edgeRの command `decideTestsDGE`も便利。
 
