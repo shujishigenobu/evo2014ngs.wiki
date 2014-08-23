@@ -74,7 +74,7 @@ download/evo2014ngs/
 
 Trinity でRNA-seq readsをde novo assembling.
 
-TrinityはLinux上でしか稼働しないので、Macを使ったデモの夏の学校ではskipする。
+(注：TrinityはLinux上でしか稼働しないので、Macを使ったデモの夏の学校ではskipする。)
 
 ### Input readsの準備
 ```
