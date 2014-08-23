@@ -245,7 +245,7 @@ L3     L   349357    1.1868267
 
 ```R
 使い方例
-> summary(decideTestsDGE(de.tagwise, p.value=0.05))
+> summary(decideTestsDGE(de, p.value=0.05))
    [,1] 
 -1    49
 0  25903
