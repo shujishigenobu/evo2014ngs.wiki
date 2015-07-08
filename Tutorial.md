@@ -161,6 +161,13 @@ $ express -o D3 Trinity.fasta D3.sam
 
 このあとの解析がしやすいように、サンプルごとに別のファイルに記録されているeXpressのカウントデータを、ひとつのファイルにまとめる。edgeRは、FPKMでなくカウントデータを入力としなければいけない。各、results.xprsファイルの、est_counts カラムを抜き出す。この作業にはやや煩雑なテキストデータ処理を要するので、筆者が用意したRubyスクリプト`merge_express_results.rb`を使って欲しい。
 
+
+
+downloadに含まれるスクリプト`merge_express_results.rb`にバグが含まれていました。以下をお使いください。(2015-7-8追記)
+
+https://github.com/shujishigenobu/evo2014ngs/blob/master/scripts/merge_express_results.rb
+
+
 ```
 (使い方)
 $ruby merge_express_result.rb dir1 dir2 dir3 ...
